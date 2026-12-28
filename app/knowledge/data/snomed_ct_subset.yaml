@@ -1,0 +1,505 @@
+# ---------------------------------------------------------------------------
+# SNOMED CT International Edition — curated triage subset
+# ---------------------------------------------------------------------------
+# Each concept carries its SNOMED CT identifier (SCTID), Fully Specified Name
+# (FSN), semantic tag, an internal body-system grouping used for reporting,
+# and localized preferred terms (en / ru / hy) used in patient-facing output.
+#
+# All SCTIDs are validated at load time (Verhoeff check digit + concept
+# partition identifier). `python -m scripts.snomed_sync` checks every concept
+# against the International Edition through a FHIR terminology server
+# (`CodeSystem/$lookup`): it must be active and its FSN must match. It also
+# writes its IS-A ancestors to snomed_ct_hierarchy.yaml, which the rules use for
+# subsumption (`<< sctid`). Release checked: 2026-07-01 International Edition.
+# Subset 2.1 replaced one inactive code (Otalgia 16001004 → Pain of ear
+# 301354004) and two codes that named a different concept (50582007 is
+# Hemiplegia → Hemiparesis 20022000; 280816001 is Facial palsy → Weakness of
+# face muscles 95666008), and updated four FSNs to the release wording.
+# Subset 2.2 added Pain in lower limb, Erythema and Trismus: gaps found by the
+# external benchmark (docs/external-benchmark.md; REPORT §6.11).
+# Subset 2.3 added ten concepts found missing by a second adversarial review
+# (REPORT §6.12): paraparesis, testicular pain, nosebleed, snake bite, electric
+# shock, heat stroke, reduced fetal movement, waters broken, labour pain and
+# sexual assault.
+# Subset 2.4 added Non-blanching rash and Self inflicted injury: red flags a
+# third review found missing (REPORT §6.14).
+# Subset 2.5 added Retention of urine: a fourth review typed "I can't pee" and
+# found no concept for it (REPORT §6.15).
+# Subset 2.6 added Mass of body structure, Amenorrhea and Irregular periods:
+# common complaints that real patients' posts (RepVig) showed missing
+# (REPORT §6.16).
+# NOTE: SNOMED CT is licensed by SNOMED International; a production deployment
+# needs a licence and a licensed release (national release centre or affiliate).
+# ---------------------------------------------------------------------------
+version: "2026-12-snomed-triage-subset-2.6"
+root: "404684003"   # Clinical finding (finding)
+
+concepts:
+  # --- Cardiovascular ------------------------------------------------------
+  - sctid: "29857009"
+    key: chest_pain
+    fsn: "Chest pain (finding)"
+    body_system: cardiovascular
+    terms: {en: "Chest pain", ru: "Боль в груди", hy: "Կրծքավանդակի ցավ"}
+  - sctid: "80313002"
+    key: palpitations
+    fsn: "Palpitations (finding)"
+    body_system: cardiovascular
+    terms: {en: "Palpitations", ru: "Сердцебиение", hy: "Սրտխփոց"}
+  - sctid: "102572006"
+    key: leg_edema
+    fsn: "Edema of lower extremity (finding)"
+    body_system: cardiovascular
+    terms: {en: "Leg swelling", ru: "Отёк нижних конечностей", hy: "Ոտքերի այտուց"}
+  - sctid: "10601006"
+    key: leg_pain
+    fsn: "Pain in lower limb (finding)"
+    body_system: musculoskeletal
+    terms: {en: "Leg pain", ru: "Боль в ноге", hy: "Ոտքի ցավ"}
+  - sctid: "52613005"
+    key: sweating
+    fsn: "Excessive sweating (finding)"
+    body_system: autonomic
+    terms: {en: "Excessive sweating", ru: "Повышенная потливость", hy: "Առատ քրտնարտադրություն"}
+
+  # --- Respiratory ---------------------------------------------------------
+  - sctid: "267036007"
+    key: dyspnea
+    fsn: "Dyspnea (finding)"
+    body_system: respiratory
+    terms: {en: "Shortness of breath", ru: "Одышка", hy: "Շնչահեղձություն"}
+  - sctid: "87317003"
+    key: respiratory_arrest
+    fsn: "Respiratory arrest (disorder)"
+    body_system: respiratory
+    terms: {en: "Not breathing", ru: "Остановка дыхания", hy: "Շնչառության կանգ"}
+  - sctid: "49727002"
+    key: cough
+    fsn: "Cough (finding)"
+    body_system: respiratory
+    terms: {en: "Cough", ru: "Кашель", hy: "Հազ"}
+  - sctid: "66857006"
+    key: hemoptysis
+    fsn: "Hemoptysis (finding)"
+    body_system: respiratory
+    terms: {en: "Coughing up blood", ru: "Кровохарканье", hy: "Արյունախխում"}
+  - sctid: "56018004"
+    key: wheezing
+    fsn: "Wheezing (finding)"
+    body_system: respiratory
+    terms: {en: "Wheezing", ru: "Свистящее дыхание", hy: "Սուլող շնչառություն"}
+  - sctid: "3415004"
+    key: cyanosis
+    fsn: "Cyanosis (finding)"
+    body_system: respiratory
+    terms: {en: "Cyanosis (blue lips/skin)", ru: "Цианоз (синюшность)", hy: "Կապտություն (ցիանոզ)"}
+  - sctid: "162397003"
+    key: sore_throat
+    fsn: "Pain in throat (finding)"
+    body_system: ent
+    terms: {en: "Sore throat", ru: "Боль в горле", hy: "Կոկորդի ցավ"}
+  - sctid: "64531003"
+    key: runny_nose
+    fsn: "Nasal discharge (finding)"
+    body_system: ent
+    terms: {en: "Runny nose", ru: "Насморк", hy: "Քթահոսություն"}
+  - sctid: "68235000"
+    key: nasal_congestion
+    fsn: "Nasal congestion (finding)"
+    body_system: ent
+    terms: {en: "Nasal congestion", ru: "Заложенность носа", hy: "Քթի փակվածություն"}
+  - sctid: "301354004"
+    key: ear_pain
+    fsn: "Pain of ear (finding)"
+    body_system: ent
+    terms: {en: "Ear pain", ru: "Боль в ухе", hy: "Ականջի ցավ"}
+  - sctid: "40739000"
+    key: dysphagia
+    fsn: "Dysphagia (disorder)"
+    body_system: ent
+    terms: {en: "Difficulty swallowing", ru: "Затруднённое глотание", hy: "Կուլ տալու դժվարություն"}
+
+  # --- Neurological --------------------------------------------------------
+  - sctid: "25064002"
+    key: headache
+    fsn: "Headache (finding)"
+    body_system: neurological
+    terms: {en: "Headache", ru: "Головная боль", hy: "Գլխացավ"}
+  - sctid: "404640003"
+    key: dizziness
+    fsn: "Dizziness (finding)"
+    body_system: neurological
+    terms: {en: "Dizziness", ru: "Головокружение", hy: "Գլխապտույտ"}
+  - sctid: "271594007"
+    key: syncope
+    fsn: "Syncope (finding)"
+    body_system: neurological
+    terms: {en: "Fainting", ru: "Обморок", hy: "Ուշագնացություն"}
+  - sctid: "419045004"
+    key: unconscious
+    fsn: "Loss of consciousness (finding)"
+    body_system: neurological
+    terms: {en: "Unconscious / unresponsive", ru: "Потеря сознания", hy: "Գիտակցության կորուստ"}
+  - sctid: "91175000"
+    key: seizure
+    fsn: "Seizure (finding)"
+    body_system: neurological
+    terms: {en: "Seizure", ru: "Судороги", hy: "Ցնցումներ"}
+  - sctid: "20022000"
+    key: hemiparesis
+    fsn: "Hemiparesis (disorder)"
+    body_system: neurological
+    terms: {en: "One-sided weakness", ru: "Слабость в одной половине тела", hy: "Մարմնի մի կողմի թուլություն"}
+  - sctid: "95666008"
+    key: facial_droop
+    fsn: "Weakness of face muscles (finding)"
+    body_system: neurological
+    terms: {en: "Facial droop", ru: "Асимметрия лица", hy: "Դեմքի ծռվածություն"}
+  - sctid: "8011004"
+    key: slurred_speech
+    fsn: "Dysarthria (finding)"
+    body_system: neurological
+    terms: {en: "Slurred speech", ru: "Нарушение речи", hy: "Խոսքի խանգարում"}
+  - sctid: "286933003"
+    key: confusion
+    fsn: "Confusional state (disorder)"
+    body_system: neurological
+    terms: {en: "Confusion", ru: "Спутанность сознания", hy: "Շփոթվածություն"}
+  - sctid: "271782001"
+    key: drowsiness
+    fsn: "Drowsy (finding)"
+    body_system: neurological
+    terms: {en: "Drowsiness", ru: "Сонливость", hy: "Քնկոտություն"}
+  - sctid: "161882006"
+    key: stiff_neck
+    fsn: "Stiff neck (finding)"
+    body_system: neurological
+    terms: {en: "Stiff neck", ru: "Ригидность шеи", hy: "Պարանոցի կարկամություն"}
+  - sctid: "409668002"
+    key: photophobia
+    fsn: "Photophobia (finding)"
+    body_system: neurological
+    terms: {en: "Sensitivity to light", ru: "Светобоязнь", hy: "Լուսավախություն"}
+  - sctid: "44077006"
+    key: numbness
+    fsn: "Numbness (finding)"
+    body_system: neurological
+    terms: {en: "Numbness", ru: "Онемение", hy: "Թմրածություն"}
+  - sctid: "397540003"
+    key: vision_problem
+    fsn: "Visual impairment (disorder)"
+    body_system: neurological
+    terms: {en: "Vision problems", ru: "Нарушение зрения", hy: "Տեսողության խանգարում"}
+
+  # --- Gastrointestinal ----------------------------------------------------
+  - sctid: "21522001"
+    key: abdominal_pain
+    fsn: "Abdominal pain (finding)"
+    body_system: gastrointestinal
+    terms: {en: "Abdominal pain", ru: "Боль в животе", hy: "Որովայնի ցավ"}
+  - sctid: "422587007"
+    key: nausea
+    fsn: "Nausea (finding)"
+    body_system: gastrointestinal
+    terms: {en: "Nausea", ru: "Тошнота", hy: "Սրտխառնոց"}
+  - sctid: "422400008"
+    key: vomiting
+    fsn: "Vomiting (disorder)"
+    body_system: gastrointestinal
+    terms: {en: "Vomiting", ru: "Рвота", hy: "Փսխում"}
+  - sctid: "62315008"
+    key: diarrhea
+    fsn: "Diarrhea (finding)"
+    body_system: gastrointestinal
+    terms: {en: "Diarrhoea", ru: "Диарея", hy: "Փորլուծություն"}
+  - sctid: "14760008"
+    key: constipation
+    fsn: "Constipation (finding)"
+    body_system: gastrointestinal
+    terms: {en: "Constipation", ru: "Запор", hy: "Փորկապություն"}
+  - sctid: "8765009"
+    key: hematemesis
+    fsn: "Hematemesis (disorder)"
+    body_system: gastrointestinal
+    terms: {en: "Vomiting blood", ru: "Рвота с кровью", hy: "Արյունային փսխում"}
+  - sctid: "2901004"
+    key: melena
+    fsn: "Melena (disorder)"
+    body_system: gastrointestinal
+    terms: {en: "Black, tarry stool", ru: "Мелена (чёрный стул)", hy: "Սև կղանք (մելենա)"}
+  - sctid: "405729008"
+    key: hematochezia
+    fsn: "Hematochezia (finding)"
+    body_system: gastrointestinal
+    terms: {en: "Blood in stool", ru: "Кровь в стуле", hy: "Արյուն կղանքում"}
+  - sctid: "34095006"
+    key: dehydration
+    fsn: "Dehydration (disorder)"
+    body_system: metabolic
+    terms: {en: "Dehydration", ru: "Обезвоживание", hy: "Ջրազրկում"}
+
+  # --- General / constitutional -------------------------------------------
+  - sctid: "386661006"
+    key: fever
+    fsn: "Fever (finding)"
+    body_system: general
+    terms: {en: "Fever", ru: "Лихорадка", hy: "Ջերմություն"}
+  - sctid: "43724002"
+    key: chills
+    fsn: "Chill (finding)"
+    body_system: general
+    terms: {en: "Chills", ru: "Озноб", hy: "Դող"}
+  - sctid: "84229001"
+    key: fatigue
+    fsn: "Fatigue (finding)"
+    body_system: general
+    terms: {en: "Fatigue / weakness", ru: "Слабость", hy: "Թուլություն"}
+  - sctid: "68962001"
+    key: myalgia
+    fsn: "Muscle pain (finding)"
+    body_system: musculoskeletal
+    terms: {en: "Muscle aches", ru: "Боль в мышцах", hy: "Մկանային ցավ"}
+  - sctid: "161891005"
+    key: back_pain
+    fsn: "Backache (finding)"
+    body_system: musculoskeletal
+    terms: {en: "Back pain", ru: "Боль в спине", hy: "Մեջքի ցավ"}
+  - sctid: "57676002"
+    key: joint_pain
+    fsn: "Pain of joint (finding)"
+    body_system: musculoskeletal
+    terms: {en: "Joint pain", ru: "Боль в суставах", hy: "Հոդացավ"}
+  - sctid: "87866006"
+    key: trismus
+    fsn: "Trismus (finding)"
+    body_system: musculoskeletal
+    terms: {en: "Cannot open the mouth (lockjaw)", ru: "Не открывается рот (тризм)", hy: "Բերանը չի բացվում (ծնոտի կարկամություն)"}
+  - sctid: "27355003"
+    key: toothache
+    fsn: "Toothache (finding)"
+    body_system: dental
+    terms: {en: "Toothache", ru: "Зубная боль", hy: "Ատամնացավ"}
+
+  # --- Skin / allergy / bleeding / injury ---------------------------------
+  - sctid: "271807003"
+    key: rash
+    fsn: "Eruption of skin (disorder)"
+    body_system: dermatological
+    terms: {en: "Skin rash", ru: "Сыпь", hy: "Մաշկային ցան"}
+  - sctid: "247441003"
+    key: skin_redness
+    fsn: "Erythema (finding)"
+    body_system: dermatological
+    terms: {en: "Redness of the skin", ru: "Покраснение кожи", hy: "Մաշկի կարմրություն"}
+  - sctid: "41291007"
+    key: angioedema
+    fsn: "Angioedema (disorder)"
+    body_system: immunological
+    terms: {en: "Swelling of face/lips/tongue/throat", ru: "Отёк лица/губ/языка/горла", hy: "Դեմքի/շուրթերի/լեզվի/կոկորդի այտուց"}
+  - sctid: "39579001"
+    key: anaphylaxis
+    fsn: "Anaphylaxis (disorder)"
+    body_system: immunological
+    terms: {en: "Anaphylaxis", ru: "Анафилаксия", hy: "Անաֆիլաքսիա"}
+  - sctid: "131148009"
+    key: bleeding
+    fsn: "Bleeding (finding)"
+    body_system: hematological
+    terms: {en: "Bleeding", ru: "Кровотечение", hy: "Արյունահոսություն"}
+  - sctid: "289530006"
+    key: vaginal_bleeding
+    fsn: "Bleeding from vagina (finding)"
+    body_system: genitourinary
+    terms: {en: "Vaginal bleeding", ru: "Вагинальное кровотечение", hy: "Հեշտոցային արյունահոսություն"}
+  - sctid: "49650001"
+    key: dysuria
+    fsn: "Dysuria (finding)"
+    body_system: genitourinary
+    terms: {en: "Painful urination", ru: "Болезненное мочеиспускание", hy: "Ցավոտ միզարձակում"}
+  - sctid: "417746004"
+    key: injury
+    fsn: "Traumatic injury (disorder)"
+    body_system: trauma
+    terms: {en: "Injury", ru: "Травма", hy: "Վնասվածք"}
+  - sctid: "82271004"
+    key: head_injury
+    fsn: "Injury of head (disorder)"
+    body_system: trauma
+    terms: {en: "Head injury", ru: "Травма головы", hy: "Գլխի վնասվածք"}
+  - sctid: "125666000"
+    key: burn
+    fsn: "Burn (disorder)"
+    body_system: trauma
+    terms: {en: "Burn", ru: "Ожог", hy: "Այրվածք"}
+  - sctid: "75478009"
+    key: poisoning
+    fsn: "Poisoning (disorder)"
+    body_system: toxicology
+    terms: {en: "Poisoning / overdose", ru: "Отравление / передозировка", hy: "Թունավորում / գերդոզավորում"}
+
+  # --- Mental health -------------------------------------------------------
+  - sctid: "6471006"
+    key: suicidal_ideation
+    fsn: "Suicidal thoughts (finding)"
+    body_system: mental_health
+    terms: {en: "Suicidal thoughts", ru: "Суицидальные мысли", hy: "Ինքնասպանության մտքեր"}
+  - sctid: "48694002"
+    key: anxiety
+    fsn: "Anxiety (finding)"
+    body_system: mental_health
+    terms: {en: "Anxiety", ru: "Тревога", hy: "Տագնապ"}
+  - sctid: "193462001"
+    key: insomnia
+    fsn: "Insomnia (disorder)"
+    body_system: mental_health
+    terms: {en: "Insomnia", ru: "Бессонница", hy: "Անքնություն"}
+
+  # --- Added in 2.0 ----------------------------------------------------------
+  # Patient-reported suspected diagnoses. Patients often name the condition
+  # they fear ("heart attack", "инсульт") instead of describing symptoms.
+  - sctid: "22298006"
+    key: suspected_mi
+    fsn: "Myocardial infarction (disorder)"
+    body_system: cardiovascular
+    terms: {en: "Suspected heart attack", ru: "Подозрение на инфаркт", hy: "Ինֆարկտի կասկած"}
+  - sctid: "230690007"
+    key: suspected_stroke
+    fsn: "Cerebrovascular accident (disorder)"
+    body_system: neurological
+    terms: {en: "Suspected stroke", ru: "Подозрение на инсульт", hy: "Ինսուլտի կասկած"}
+  - sctid: "249489001"
+    key: choking
+    fsn: "Choking (finding)"
+    body_system: respiratory
+    terms: {en: "Choking", ru: "Поперхивание / удушье", hy: "Խեղդվել"}
+  - sctid: "247355005"
+    key: flank_pain
+    fsn: "Pain in flank (finding)"
+    body_system: genitourinary
+    terms: {en: "Flank pain", ru: "Боль в боку", hy: "Կողային ցավ"}
+  - sctid: "34436003"
+    key: hematuria
+    fsn: "Blood in urine (finding)"
+    body_system: genitourinary
+    terms: {en: "Blood in urine", ru: "Кровь в моче", hy: "Արյուն մեզի մեջ"}
+  - sctid: "76067001"
+    key: sneezing
+    fsn: "Sneezing (finding)"
+    body_system: respiratory
+    terms: {en: "Sneezing", ru: "Чихание", hy: "Փռշտոց"}
+
+  # --- Added in 2.3 ----------------------------------------------------------
+  # Gaps found by a second adversarial review with inputs a clinician might type
+  # (REPORT §6.12): emergencies that no concept covered.
+  - sctid: "1845001"
+    key: paraparesis
+    fsn: "Paraparesis (disorder)"
+    body_system: neurological
+    terms: {en: "Weakness of both legs", ru: "Слабость в обеих ногах", hy: "Երկու ոտքերի թուլություն"}
+  - sctid: "63901009"
+    key: testicular_pain
+    fsn: "Pain in testicle (finding)"
+    body_system: genitourinary
+    terms: {en: "Testicular pain", ru: "Боль в яичке", hy: "Ամորձու ցավ"}
+  - sctid: "249366005"
+    key: epistaxis
+    fsn: "Bleeding from nose (finding)"
+    body_system: ent
+    terms: {en: "Nosebleed", ru: "Носовое кровотечение", hy: "Քթից արյունահոսություն"}
+  - sctid: "283840005"
+    key: snake_bite
+    fsn: "Snake bite - wound (disorder)"
+    body_system: toxicology
+    terms: {en: "Snake bite", ru: "Укус змеи", hy: "Օձի խայթոց"}
+  - sctid: "371708003"
+    key: electrical_injury
+    fsn: "Injury caused by electrical exposure (disorder)"
+    body_system: trauma
+    terms: {en: "Electric shock", ru: "Удар током", hy: "Էլեկտրահարում"}
+  - sctid: "52072009"
+    key: heat_stroke
+    fsn: "Heat stroke (disorder)"
+    body_system: general
+    terms: {en: "Heat stroke", ru: "Тепловой удар", hy: "Ջերմահարություն"}
+  - sctid: "276369006"
+    key: reduced_fetal_movement
+    fsn: "Reduced fetal movement (finding)"
+    body_system: obstetric
+    terms: {en: "Baby moving less in the womb", ru: "Уменьшение шевелений плода", hy: "Պտղի շարժումների նվազում"}
+  - sctid: "169734005"
+    key: ruptured_membranes
+    fsn: "Spontaneous rupture of membranes (finding)"
+    body_system: obstetric
+    terms: {en: "Waters broken", ru: "Излитие околоплодных вод", hy: "Պտղաջրերի արտահոսք"}
+  - sctid: "247412007"
+    key: labour_pain
+    fsn: "Labor pain (finding)"
+    body_system: obstetric
+    terms: {en: "Labour contractions", ru: "Схватки", hy: "Երկունքի ցավեր"}
+  - sctid: "1384209006"
+    key: sexual_assault
+    fsn: "Victim of sexual assault (finding)"
+    body_system: mental_health
+    terms: {en: "Sexual assault", ru: "Сексуальное насилие", hy: "Սեռական բռնություն"}
+  # --- Added in 2.4 (third review, REPORT §6.14) --------------------------------
+  - sctid: "400991008"
+    key: non_blanching_rash
+    fsn: "Non-blanching rash (disorder)"
+    body_system: dermatological
+    terms: {en: "Rash that does not fade when pressed", ru: "Сыпь, не исчезающая при надавливании", hy: "Սեղմելիս չանհետացող ցան"}
+  - sctid: "276853009"
+    key: self_harm
+    fsn: "Self inflicted injury (disorder)"
+    body_system: mental_health
+    terms: {en: "Self-inflicted injury", ru: "Самоповреждение", hy: "Ինքնավնասում"}
+  - sctid: "267064002"
+    key: urinary_retention
+    fsn: "Retention of urine (disorder)"
+    body_system: genitourinary
+    terms: {en: "Unable to pass urine", ru: "Невозможность помочиться", hy: "Միզելու անկարողություն"}
+  - sctid: "300848003"
+    key: lump
+    fsn: "Mass of body structure (finding)"
+    body_system: general
+    terms: {en: "Lump", ru: "Уплотнение", hy: "Գնդիկ"}
+  - sctid: "14302001"
+    key: amenorrhea
+    fsn: "Amenorrhea (finding)"
+    body_system: genitourinary
+    terms: {en: "No periods", ru: "Отсутствие менструаций", hy: "Դաշտանի բացակայություն"}
+  - sctid: "80182007"
+    key: irregular_periods
+    fsn: "Irregular periods (finding)"
+    body_system: genitourinary
+    terms: {en: "Irregular periods", ru: "Нерегулярные менструации", hy: "Անկանոն դաշտան"}
+
+# Demographic / history concepts used by inference rules (comorbidities).
+comorbidities:
+  - sctid: "73211009"
+    fsn: "Diabetes mellitus (disorder)"
+    key: diabetes
+    terms: {en: "Diabetes", ru: "Сахарный диабет", hy: "Շաքարային դիաբետ"}
+  - sctid: "38341003"
+    fsn: "Hypertensive disorder, systemic arterial (disorder)"
+    key: hypertension
+    terms: {en: "Hypertension", ru: "Гипертония", hy: "Հիպերտոնիա"}
+  - sctid: "56265001"
+    fsn: "Heart disease (disorder)"
+    key: heart_disease
+    terms: {en: "Heart disease", ru: "Болезнь сердца", hy: "Սրտի հիվանդություն"}
+  - sctid: "195967001"
+    fsn: "Asthma (disorder)"
+    key: asthma
+    terms: {en: "Asthma", ru: "Астма", hy: "Ասթմա"}
+  - sctid: "13645005"
+    fsn: "Chronic obstructive pulmonary disease (disorder)"
+    key: copd
+    terms: {en: "COPD", ru: "ХОБЛ", hy: "ԹՔՕՀ"}
+  - sctid: "234532001"
+    fsn: "Immunodeficiency disorder (disorder)"
+    key: immunocompromised
+    terms: {en: "Immunodeficiency", ru: "Иммунодефицит", hy: "Իմունային անբավարարություն"}
+  - sctid: "77386006"
+    fsn: "Pregnancy (finding)"
+    key: pregnancy
+    terms: {en: "Pregnancy", ru: "Беременность", hy: "Հղիություն"}

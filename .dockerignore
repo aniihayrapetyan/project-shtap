@@ -1,0 +1,18 @@
+.venv
+__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.coverage
+htmlcov
+.git
+triage.db*
+frontend/node_modules
+frontend/dist
+# Not needed to build the image (the Dockerfile copies only requirements, app/, scripts/ and frontend/);
+# excluded so secrets and repository-only files never reach the build context.
+.env*
+docs/
+tests/
+.github/
+.claude/

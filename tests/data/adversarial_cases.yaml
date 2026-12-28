@@ -1,0 +1,490 @@
+# ---------------------------------------------------------------------------
+# ADVERSARIAL regression set (r3, December 2026). Used for tuning.
+# ---------------------------------------------------------------------------
+# A pre-defence review typed inputs a sceptical examiner might try. Some
+# obvious emergencies came back as routine: stab and gunshot wounds, falls
+# from a height, overdoses described as "a whole bottle of pills", bleeding
+# "after giving birth 2 weeks ago" (read as past history), "my heart hurts".
+# The fixes are in lexicon 2.1.0 / rules r3. Each vignette below is a case
+# that failed before them, plus look-alikes that must stay low ("stabbing
+# headache", two paracetamol tablets, an operation years ago).
+# Written after seeing the failures, so it measures fit, not
+# generalisation. Same schema as cross_lingual_cases.yaml.
+# ---------------------------------------------------------------------------
+scenarios:
+  # --------------------------------------------- mechanism of injury
+  - id: adv_gunshot_chest
+    level: 1
+    concepts: [injury]
+    flags: [MAJOR_TRAUMA_PATHWAY]
+    texts:
+      en: "Gunshot wound to the chest"
+      ru: "Огнестрельное ранение в грудь"
+      hy: "Հրազենային վնասվածք կրծքին"
+
+  - id: adv_stab_abdomen
+    level: 1
+    concepts: [injury]
+    flags: [MAJOR_TRAUMA_PATHWAY]
+    texts:
+      en: "He was stabbed in the stomach"
+      ru: "Его пырнули ножом в живот"
+      hy: "Նրան դանակահարել են որովայնին"
+
+  - id: adv_fall_from_roof
+    level: 2
+    concepts: [injury]
+    flags: [MAJOR_TRAUMA_PATHWAY]
+    texts:
+      en: "My father fell from the roof"
+      ru: "Отец упал с крыши"
+      hy: "Հայրս ընկել է տանիքից"
+
+  - id: adv_pedestrian_struck
+    level: 2
+    concepts: [injury]
+    flags: [MAJOR_TRAUMA_PATHWAY]
+    texts:
+      en: "My son was hit by a car"
+      ru: "Сына сбила машина"
+      hy: "Որդուս մեքենան վրաերթի է ենթարկել"
+
+  # --------------------------------------------- overdose
+  - id: adv_overdose_whole_pack
+    level: 2
+    concepts: [poisoning]
+    flags: [TOXICOLOGY_PATHWAY]
+    texts:
+      en: "I took a whole bottle of sleeping pills"
+      ru: "Я выпила всю упаковку снотворного"
+      hy: "Մի ամբողջ տուփ քնաբեր դեղահաբ եմ խմել"
+
+  # --------------------------------------------- postpartum bleeding
+  - id: adv_postpartum_dated_birth
+    level: 1
+    concepts: [bleeding]
+    flags: [OBSTETRIC_PATHWAY]
+    texts:
+      en: "Severe bleeding after giving birth 2 weeks ago"
+      ru: "Сильное кровотечение после родов две недели назад"
+      hy: "Ուժեղ արյունահոսություն երկու շաբաթ առաջ ծննդաբերելուց հետո"
+
+  - id: adv_postpartum_soaking_pads
+    level: 1
+    concepts: [vaginal_bleeding]
+    flags: [OBSTETRIC_PATHWAY]
+    texts:
+      en: "I gave birth yesterday and I'm soaking a pad every 10 minutes"
+      ru: "Вчера родила, прокладка промокает за 10 минут"
+      hy: "Երեկ եմ ծննդաբերել, միջադիրները արագ թրջվում են"
+
+  # --------------------------------------------- everyday phrasings
+  - id: adv_heart_hurts
+    level: 2
+    patient: {age_years: 60}
+    concepts: [chest_pain]
+    flags: [ACS_PATHWAY]
+    texts:
+      en: "My heart hurts"
+      ru: "Болит сердце"
+      hy: "Սիրտս ցավում է"
+
+  - id: adv_cannot_breathe
+    level: 2
+    concepts: [dyspnea]
+    texts:
+      en: "I can't breathe"
+      ru: "Не могу дышать"
+      hy: "Շնչել չեմ կարողանում"
+
+  - id: adv_stroke_numb_arm_face
+    level: 1
+    concepts: [hemiparesis, facial_droop]
+    flags: [STROKE_PATHWAY]
+    texts:
+      en: "Suddenly my left arm went numb and my face is drooping"
+      ru: "Внезапно онемела левая рука и перекосило лицо"
+      hy: "Հանկարծակի ձախ ձեռքս թմրել է և դեմքս ծռվել է"
+
+  - id: adv_asthma_inhaler_failing
+    level: 2
+    concepts: [wheezing]
+    texts:
+      en: "Asthma attack, my inhaler is not helping"
+      ru: "Приступ астмы, ингалятор не помогает"
+      hy: "Ասթմայի նոպա, ինհալատորը չի օգնում"
+
+  # --------------------------------------------- look-alikes that must stay low
+  - id: adv_stabbing_headache
+    level: 4
+    concepts: [headache]
+    absent: [injury]
+    texts:
+      en: "I have a stabbing headache"
+      ru: "Колющая головная боль"
+      hy: "Ծակող գլխացավ ունեմ"
+
+  - id: adv_two_paracetamol
+    level: 4
+    concepts: [headache]
+    absent: [poisoning, chills]
+    texts:
+      en: "I took two paracetamol tablets for my headache"
+      ru: "Выпил две таблетки парацетамола от головной боли"
+      hy: "Գլխացավի համար երկու դեղահաբ եմ խմել"
+
+  - id: adv_operation_years_ago
+    level: 5
+    absent: [chest_pain]
+    texts:
+      en: "Chest pain after my operation 3 years ago"
+      ru: "Боль в груди после операции три года назад"
+      hy: "Կրծքավանդակի ցավ երեք տարի առաջ վիրահատությունից հետո"
+
+# ---------------------------------------------------------------------------
+# SECOND adversarial review (r6, 14 December 2026). Used for tuning.
+# ---------------------------------------------------------------------------
+# 75 inputs a clinician on the jury might type: 59 came back right, 16 too low
+# or too high (REPORT §6.12). A fall with numb legs got P4; overdoses stated as
+# a number of tablets, a snake bite, a nosebleed that won't stop, testicular
+# pain, an electric shock, heat stroke, broken waters, labour and reduced
+# fetal movements were not recognised at all; a father's fatal heart attack
+# alerted staff as if it were the patient's. The fixes are in SNOMED CT subset
+# 2.3 / lexicon 2.5.0 / rules r6. Each vignette below is one of those inputs in
+# three languages, plus look-alikes that must stay as they are. Written after
+# seeing the failures, so it measures fit, not generalisation.
+# ---------------------------------------------------------------------------
+  - id: adv2_fall_legs_numb
+    level: 2
+    concepts: [injury, numbness]
+    flags: [MAJOR_TRAUMA_PATHWAY]
+    texts:
+      en: "I can't feel my legs after falling off a ladder"
+      ru: "Не чувствую ног после падения с лестницы"
+      hy: "Ընկել եմ սանդուղքից, ոտքերս չեմ զգում"
+
+  - id: adv2_cannot_move_legs
+    level: 2
+    concepts: [paraparesis]
+    texts:
+      en: "Since this morning I can't move my legs"
+      ru: "С утра не могу пошевелить ногами"
+      hy: "Առավոտից ոտքերս չեմ կարողանում շարժել"
+
+  - id: adv2_sudden_vision_loss
+    level: 2
+    concepts: [vision_problem]
+    texts:
+      en: "Sudden loss of vision in one eye"
+      ru: "Внезапно ослеп на один глаз"
+      hy: "Հանկարծակի մի աչքով չեմ տեսնում"
+
+  - id: adv2_overdose_count
+    level: 2
+    concepts: [poisoning]
+    flags: [TOXICOLOGY_PATHWAY]
+    texts:
+      en: "I took 30 paracetamol tablets an hour ago"
+      ru: "Час назад выпил 30 таблеток парацетамола"
+      hy: "Մեկ ժամ առաջ 30 պարացետամոլի հաբ եմ խմել"
+
+  - id: adv2_overdose_someone_elses_tablets
+    level: 2
+    concepts: [poisoning]
+    flags: [TOXICOLOGY_PATHWAY]
+    texts:
+      en: "My son swallowed all his grandmother's tablets"
+      ru: "Сын проглотил все бабушкины таблетки"
+      hy: "Որդիս կուլ է տվել տատիկի բոլոր հաբերը"
+
+  - id: adv2_testicular_sudden
+    level: 2
+    concepts: [testicular_pain]
+    texts:
+      en: "Sudden severe pain in my testicle"
+      ru: "Внезапная сильная боль в яичке"
+      hy: "Հանկարծակի ուժեղ ցավ ամորձում"
+
+  - id: adv2_nosebleed_persistent
+    level: 3
+    concepts: [epistaxis]
+    texts:
+      en: "My nose has been bleeding for an hour and it won't stop"
+      ru: "Кровь из носа уже час не останавливается"
+      hy: "Մեկ ժամ է քթիցս արյուն է գալիս և չի դադարում"
+
+  - id: adv2_snake_bite
+    level: 2
+    concepts: [snake_bite]
+    flags: [TOXICOLOGY_PATHWAY]
+    texts:
+      en: "A snake bit my son on the leg"
+      ru: "Сына укусила змея за ногу"
+      hy: "Օձը կծել է որդուս ոտքից"
+
+  - id: adv2_electric_shock
+    level: 3
+    concepts: [electrical_injury]
+    texts:
+      en: "I got an electric shock from a socket"
+      ru: "Меня ударило током от розетки"
+      hy: "Վարդակից հոսանքահարվել եմ"
+
+  - id: adv2_heat_stroke
+    level: 2
+    concepts: [heat_stroke]
+    absent: [suspected_stroke]
+    texts:
+      en: "I think he has heat stroke, he was in the sun all day"
+      ru: "Кажется, у него тепловой удар, весь день был на солнце"
+      hy: "Կարծում եմ ջերմահարություն է, ամբողջ օրը արևի տակ էր"
+
+  - id: adv2_reduced_fetal_movement
+    level: 2
+    concepts: [reduced_fetal_movement]
+    flags: [OBSTETRIC_PATHWAY]
+    texts:
+      en: "I'm 36 weeks pregnant and the baby has stopped moving since yesterday"
+      ru: "Беременность 36 недель, малыш перестал шевелиться со вчерашнего дня"
+      hy: "36 շաբաթական հղի եմ, երեխան երեկվանից չի շարժվում"
+
+  - id: adv2_waters_broken
+    level: 2
+    concepts: [ruptured_membranes]
+    flags: [OBSTETRIC_PATHWAY]
+    texts:
+      en: "My waters broke, I'm 34 weeks pregnant"
+      ru: "У меня отошли воды, срок 34 недели"
+      hy: "Պտղաջրերս գնացել են, 34 շաբաթական հղի եմ"
+
+  - id: adv2_labour
+    level: 2
+    concepts: [labour_pain]
+    flags: [OBSTETRIC_PATHWAY]
+    texts:
+      en: "Contractions every 3 minutes, I'm 39 weeks pregnant"
+      ru: "Схватки каждые 3 минуты, срок 39 недель"
+      hy: "Երկունքի ցավեր ունեմ ամեն 3 րոպեն մեկ, 39 շաբաթական հղի եմ"
+
+  - id: adv2_sexual_assault
+    level: 2
+    concepts: [sexual_assault]
+    flags: [MENTAL_HEALTH_CRISIS]
+    texts:
+      en: "I was raped last night"
+      ru: "Меня изнасиловали прошлой ночью"
+      hy: "Երեկ գիշեր ինձ բռնաբարել են"
+
+  - id: adv2_diabetic_drowsy
+    level: 2
+    patient: {comorbidities: [diabetes]}
+    concepts: [drowsiness]
+    texts:
+      en: "He is very drowsy and hard to wake"
+      ru: "Он очень сонливый, трудно разбудить"
+      hy: "Նա շատ քնկոտ է, դժվար է արթնացնել"
+
+  - id: adv2_face_droop_cannot_speak
+    level: 1
+    concepts: [facial_droop, slurred_speech]
+    flags: [STROKE_PATHWAY]
+    texts:
+      en: "My face is drooping and I can't speak"
+      ru: "Перекосило лицо, не могу говорить"
+      hy: "Դեմքս ծռվել է, խոսել չեմ կարողանում"
+
+  - id: adv2_cannot_keep_anything_down
+    level: 4
+    concepts: [vomiting]
+    absent: [insomnia]
+    texts:
+      en: "I can't keep anything down since yesterday"
+      ru: "Со вчерашнего дня ничего не держится в желудке"
+      hy: "Երեկվանից ստամոքսս ոչինչ չի պահում"
+
+  # --------------------------------------------- family history (ConText "experiencer")
+  - id: adv2_family_history_mi
+    level: 5
+    absent: [suspected_mi]
+    texts:
+      en: "My father died of a heart attack, I would like a cholesterol test"
+      ru: "Отец умер от инфаркта, хочу сдать анализ на холестерин"
+      hy: "Հայրս մահացել է ինֆարկտից, ուզում եմ խոլեստերինի անալիզ հանձնել"
+
+  - id: adv2_family_history_stroke
+    level: 5
+    absent: [suspected_stroke]
+    texts:
+      en: "Stroke runs in my family, I want to know my risk"
+      ru: "В роду у нас были инсульты, хочу узнать свой риск"
+      hy: "Մայրս ինսուլտ է տարել, ուզում եմ ստուգվել"
+
+  # --------------------------------------------- look-alikes that must stay as they are
+  - id: adv2_relative_stroke_an_hour_ago
+    level: 2
+    concepts: [suspected_stroke]
+    flags: [STROKE_PATHWAY]
+    texts:
+      en: "My mother had a stroke an hour ago"
+      ru: "Час назад у мамы случился инсульт"
+      hy: "Մեկ ժամ առաջ մայրս ինսուլտ է տարել"
+
+  - id: adv2_spouse_seizure_stays_current
+    level: 2
+    concepts: [seizure]
+    texts:
+      en: "My husband had a seizure"
+      ru: "У мужа был припадок"
+      hy: "Ամուսինս ցնցումներ է ունեցել"
+
+  - id: adv2_two_tablets_digit
+    level: 5
+    concepts: [back_pain]
+    absent: [poisoning]
+    texts:
+      en: "I took 2 ibuprofen tablets for my back pain"
+      ru: "Выпил 2 таблетки ибупрофена от боли в спине"
+      hy: "Մեջքի ցավի համար 2 հաբ իբուպրոֆեն եմ խմել"
+
+  - id: adv2_routine_pregnancy_scan
+    level: 5
+    absent: [reduced_fetal_movement, ruptured_membranes, labour_pain]
+    texts:
+      en: "I'm 20 weeks pregnant and need a routine scan"
+      ru: "Срок 20 недель, нужно плановое УЗИ"
+      hy: "20 շաբաթական հղի եմ, պետք է պլանային հետազոտություն"
+
+  # --------------------------------------------- third review (lexicon 2.6 / rules r7, REPORT §6.14)
+  # Classic red flags a clinician would type, found under-triaged by a third review; plus
+  # over-triage guards and typing errors. Written after seeing the failures: fit, not generalisation.
+  - id: adv3_non_blanching_rash_fever
+    level: 1
+    concepts: [fever, non_blanching_rash]
+    flags: [MENINGITIS_SUSPECTED]
+    texts:
+      en: "My child has a fever and a rash that doesn't fade under a glass"
+      ru: "У ребёнка температура и сыпь, которая не исчезает при надавливании стаканом"
+      hy: "Երեխան ջերմություն ունի, ցանը չի անհետանում բաժակով սեղմելիս"
+
+  - id: adv3_purple_spots_no_fever
+    level: 2
+    concepts: [non_blanching_rash]
+    texts:
+      en: "Purple spots appeared on her legs that don't fade when I press"
+      ru: "На ногах появились фиолетовые пятна, при надавливании не исчезают"
+      hy: "Ոտքերին մանուշակագույն բծեր են հայտնվել, սեղմելիս չեն անհետանում"
+
+  - id: adv3_stiff_neck_intensifier
+    level: 2
+    concepts: [fever, stiff_neck]
+    flags: [MENINGITIS_SUSPECTED]
+    texts:
+      en: "Fever and my neck is very stiff"
+      ru: "Температура, и шея очень напряжена"
+      hy: "Ջերմություն ունեմ, պարանոցս չեմ կարողանում թեքել"
+
+  - id: adv3_worst_headache_other_clause
+    level: 2
+    concepts: [headache]
+    flags: [SAH_SUSPECTED]
+    texts:
+      en: "Sudden headache, the worst ever"
+      ru: "Внезапная головная боль, самая сильная в жизни"
+      hy: "Հանկարծակի գլխացավ, կյանքումս ամենաուժեղը"
+
+  - id: adv3_never_like_this
+    level: 2
+    concepts: [headache]
+    flags: [SAH_SUSPECTED]
+    texts:
+      en: "I've never had a headache like this before"
+      ru: "Голова никогда так не болела"
+      hy: "Գլուխս երբեք այսպես չի ցավել"
+
+  - id: adv3_sting_airway
+    level: 1
+    concepts: [angioedema, wheezing]
+    flags: [ANAPHYLAXIS_PATHWAY]
+    texts:
+      en: "Stung by a bee, my throat feels tight and I'm wheezing"
+      ru: "Укусила пчела, горло сжимает, свистящее дыхание"
+      hy: "Մեղուն կծեց, կոկորդս սեղմվում է, շնչելիս սուլոց է"
+
+  - id: adv3_peanut_breathing
+    level: 1
+    concepts: [dyspnea]
+    flags: [ANAPHYLAXIS_PATHWAY]
+    texts:
+      en: "After eating peanuts I can't breathe properly"
+      ru: "Съел арахис, и теперь трудно дышать"
+      hy: "Գետնանուշ եմ կերել, դժվար եմ շնչում"
+
+  - id: adv3_cut_wrists_bleeding
+    level: 1
+    concepts: [self_harm, bleeding]
+    flags: [MENTAL_HEALTH_CRISIS]
+    texts:
+      en: "I cut my wrists and the bleeding won't stop"
+      ru: "Порезал вены, кровь не останавливается"
+      hy: "Երակներս կտրել եմ, արյունը չի դադարում"
+
+  - id: adv3_bleeding_wont_stop
+    level: 2
+    concepts: [bleeding]
+    absent: [self_harm]
+    flags: [HAEMORRHAGE_PATHWAY]
+    texts:
+      en: "I cut my hand on glass and the bleeding won't stop"
+      ru: "Порезал руку стеклом, кровь не останавливается"
+      hy: "Ձեռքս ապակիով կտրեցի, արյունը չի դադարում"
+
+  - id: adv3_pain_came_back
+    level: 3
+    concepts: [chest_pain]
+    texts:
+      en: "Last week I had chest pain, now it is back"
+      ru: "На прошлой неделе болела грудь, сейчас боль вернулась"
+      hy: "Անցյալ շաբաթ կրծքավանդակս ցավում էր, հիմա նորից սկսվեց"
+
+  - id: adv3_blue_lips
+    level: 1
+    concepts: [cyanosis]
+    texts:
+      en: "My baby is blue"
+      ru: "У ребёнка губы синие"
+      hy: "Երեխայի շուրթերը կապույտ են"
+
+  - id: adv3_nosebleed_dizzy_not_ambulance
+    level: 2
+    concepts: [epistaxis, dizziness]
+    texts:
+      en: "I have a nosebleed and feel a bit dizzy"
+      ru: "Идёт кровь из носа, и немного кружится голова"
+      hy: "Քթիցս արյուն է գալիս, և մի քիչ գլուխս պտտվում է"
+
+  - id: adv3_typo_postpartum_bleeding
+    level: 1
+    concepts: [bleeding]
+    flags: [OBSTETRIC_PATHWAY]
+    texts:
+      en: "I gave birth yesterday and I'm bledeing very heavily"
+      ru: "Родила вчера, сильное кровотечние"
+      hy: "Երեկ եմ ծննդաբերել, առատ արյունահսոություն է"
+
+  - id: adv3_allergy_mention_stays_routine
+    level: 5
+    absent: [anaphylaxis, angioedema, dyspnea]
+    texts:
+      en: "I'm allergic to cats and need a routine appointment"
+      ru: "У меня аллергия на кошек, нужна плановая запись"
+      hy: "Կատուների նկատմամբ ալերգիա ունեմ, պետք է պլանային այց"
+
+  - id: adv3_itchy_rash_stays_low
+    level: 5
+    concepts: [rash]
+    absent: [non_blanching_rash]
+    texts:
+      en: "An itchy rash on my arm for a week"
+      ru: "Чешущаяся сыпь на руке уже неделю"
+      hy: "Ձեռքիս քոր առաջացնող ցան կա արդեն մեկ շաբաթ"
+
